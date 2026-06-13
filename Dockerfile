@@ -1,1 +1,2 @@
-sudo docker stop watchtower; sudo docker rm watchtower; sudo docker rmi containrrr/watchtower; sudo docker stop earnfm-client; sudo docker rm earnfm-client; sudo docker rmi earnfm/earnfm-client:latest; sudo docker run -d --restart=always -e EARNFM_TOKEN="ca031113-6c2f-4e0f-b48a-21e70e0d41af" --name earnfm-client earnfm/earnfm-client:latest && sudo docker run -d --restart=always --name watchtower -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower --cleanup --include-stopped --include-restarting --revive-stopped --interval 60 earnfm-client
+FROM earnfm/earnfm-client:latest
+ENV EARNFM_TOKEN=ca031113-6c2f-4e0f-b48a-21e70e0d41af
